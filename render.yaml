@@ -1,7 +1,3 @@
-databases:
-  - name: astro-health-db
-    plan: free
-
 services:
   - type: web
     name: astro-health
@@ -9,9 +5,8 @@ services:
     plan: free
     healthCheckPath: /health
     envVars:
+      # Set this in the Render dashboard to the address of a Postgres database (for example a free Neon project).
       - key: ASTRONAUT_HEALTH_MONITOR_DATABASE_URL
-        fromDatabase:
-          name: astro-health-db
-          property: connectionString
+        sync: false
       - key: ASTRONAUT_HEALTH_MONITOR_ENCRYPTION_KEY
         generateValue: true
